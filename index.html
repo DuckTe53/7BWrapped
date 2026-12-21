@@ -1,4 +1,22 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Grup Wrapped</title></head>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Source+Code+Pro:wght@500&display=swap');
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:linear-gradient(#06164a,#1f6fe0) fixed;color:#fff;font:700 18px/1.4 'Comic Neue','Comic Sans MS',cursive;text-align:center}
+nav{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;padding:20px;background:#0b2a6f}
+nav button{font:700 20px Georgia,serif;color:#fff;padding:4px 10px}
+nav button[aria-pressed=true]{background:#6fd3ff;color:#06164a}
+button{font:500 19px 'Source Code Pro',monospace;background:#006ef0;color:#e8eef5;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{max-width:520px;margin:auto;padding:32px 16px;display:grid;gap:18px;justify-items:center}
+h1,h2{font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.2;text-shadow:0 2px 4px #0008}
+img{max-width:100%;max-height:70vh;border-radius:12px}
+.rol{background:#006ef0;border-radius:12px;padding:56px 20px;width:100%}
+ol{list-style:none;padding:0;width:100%}
+li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;margin-top:8px;border-radius:8px;background:#0b2a6f;text-align:left}
+li:first-child{background:#006ef0}
+h3{text-shadow:0 2px 4px #0008}
+[hidden]{display:none!important}
+</style><title>Grup Wrapped</title></head>
 <body>
 <nav><button id="b-ana">Anasayfa</button><button id="b-kisiler">Kişiler</button><button id="b-siralama">Sıralama</button></nav>
 <section id="ana"><main><h1>Grup Wrapped 2026</h1><p>Adını seç, bu yıl grupta neler yaptığını gör!</p><button id="basla">Wrapped’lere bak</button></main></section>
@@ -6,7 +24,57 @@
 <section id="siralama" hidden><main></main></section>
 <section id="istat" hidden><main><h2 id="isim"></h2><img id="gorsel" alt="İstatistik görseli henüz yüklenmedi"><button id="ileri">Devam et</button></main></section>
 <section id="son" hidden><main><div class="rol"><p id="kim"></p><h2 id="rol"></h2></div><button id="don">Listeye dön</button></main></section>
-<script src="data.js"></script>
+<script>
+// SADECE BU DOSYAYI DÜZENLE.
+
+// gorsel = yüklediğin dosyanın tam adı. rol = grubun neyi olduğu
+const KISILER = [
+  { ad: "Akif", gorsel: "akif.png", rol: "Yt Shorts Ustası" },
+  { ad: "Mete", gorsel: "mete.png", rol: "GD'cisi" },
+  { ad: "Harun", gorsel: "harun.png", rol: "Edit'cisi" },
+  { ad: "Ali Rıza", gorsel: "ali-riza.png", rol: "Creator'ü" },
+  { ad: "Yavuz", gorsel: "yavuz.png", rol: "BOXPVP'cisi" },
+  { ad: "Yusuf Emre", gorsel: "yusuf-emre.png", rol: "Rivals'cısı" },
+  { ad: "Asım", gorsel: "asim.png", rol: "Arapça Ustası" },
+  { ad: "Muhammed Yusuf", gorsel: "muhammed-yusuf.png", rol: "Japonyalısı" },
+  { ad: "Ali Behiç", gorsel: "ali-behic.png", rol: "Shinobu'cusu" },
+  { ad: "Hamid", gorsel: "hamid.png", rol: "Cılk Çıkartma Ustası" },
+  { ad: "Utku", gorsel: "utku.png", rol: "HanKook'u" },
+  { ad: "Cihan", gorsel: "cihan.png", rol: "Reels Bağımlısı" },
+];
+
+// İsimleri birinciden sonuncuya diz. "" içine puan yazabilirsin.
+const SIRALAMALAR = [
+  { baslik: "SMP oynama süresi", liste: [
+    ["Akif", "9"],
+    ["Mete", "7"],
+    ["Harun", "15"],
+    ["Ali Rıza", "21"],
+    ["Yavuz", "22"],
+    ["Yusuf Emre", "35"],
+    ["Asım", "3"],
+    ["Muhammed Yusuf", "0"],
+    ["Ali Behiç", "25"],
+    ["Hamid", "5"],
+    ["Utku", "5"],
+    ["Cihan", "36"],
+  ] },
+  { baslik: "Mallık Oranı", liste: [
+    ["Akif", ""],
+    ["Mete", ""],
+    ["Harun", ""],
+    ["Ali Rıza", ""],
+    ["Yavuz", ""],
+    ["Yusuf Emre", ""],
+    ["Asım", ""],
+    ["Muhammed Yusuf", ""],
+    ["Ali Behiç", ""],
+    ["Hamid", ""],
+    ["Utku", ""],
+    ["Cihan", ""],
+  ] },
+];
+</script>
 <script>
 const $ = id => document.getElementById(id);
 const yeni = (tur, yazi, ust) => { const e = document.createElement(tur); e.textContent = yazi; ust.append(e); return e; };
@@ -26,7 +94,7 @@ KISILER.forEach(k => yeni('button', k.ad, $('kisiler').firstChild).onclick = () 
 SIRALAMALAR.forEach(s => {
   yeni('h3', s.baslik, $('siralama').firstChild);
   const ol = yeni('ol', '', $('siralama').firstChild);
-  s.liste.forEach(([ad, puan], i) => {
+  [...s.liste].sort((x, y) => (+y[1] || 0) - (+x[1] || 0)).forEach(([ad, puan], i) => {
     const li = yeni('li', '', ol);
     yeni('span', (i + 1) + '. ' + ad, li);
     yeni('strong', puan, li);

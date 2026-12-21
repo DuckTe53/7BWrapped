@@ -1,0 +1,41 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Grup Wrapped</title></head>
+<body>
+<nav><button id="b-ana">Anasayfa</button><button id="b-kisiler">Kişiler</button><button id="b-siralama">Sıralama</button></nav>
+<section id="ana"><main><h1>Grup Wrapped 2026</h1><p>Adını seç, bu yıl grupta neler yaptığını gör!</p><button id="basla">Wrapped’lere bak</button></main></section>
+<section id="kisiler" hidden><main></main></section>
+<section id="siralama" hidden><main></main></section>
+<section id="istat" hidden><main><h2 id="isim"></h2><img id="gorsel" alt="İstatistik görseli henüz yüklenmedi"><button id="ileri">Devam et</button></main></section>
+<section id="son" hidden><main><div class="rol"><p id="kim"></p><h2 id="rol"></h2></div><button id="don">Listeye dön</button></main></section>
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const yeni = (tur, yazi, ust) => { const e = document.createElement(tur); e.textContent = yazi; ust.append(e); return e; };
+function goster(id) {
+  ['ana','kisiler','siralama','istat','son'].forEach(s => $(s).hidden = s !== id);
+  $('b-ana').setAttribute('aria-pressed', id === 'ana');
+  $('b-kisiler').setAttribute('aria-pressed', ['kisiler','istat','son'].includes(id));
+  $('b-siralama').setAttribute('aria-pressed', id === 'siralama');
+}
+KISILER.forEach(k => yeni('button', k.ad, $('kisiler').firstChild).onclick = () => {
+  $('isim').textContent = k.ad;
+  $('gorsel').src = k.gorsel;
+  $('kim').textContent = k.ad + ' bu grubun…';
+  $('rol').textContent = k.rol;
+  goster('istat');
+});
+SIRALAMALAR.forEach(s => {
+  yeni('h3', s.baslik, $('siralama').firstChild);
+  const ol = yeni('ol', '', $('siralama').firstChild);
+  s.liste.forEach(([ad, puan], i) => {
+    const li = yeni('li', '', ol);
+    yeni('span', (i + 1) + '. ' + ad, li);
+    yeni('strong', puan, li);
+  });
+});
+$('b-kisiler').onclick = $('don').onclick = () => goster('kisiler');
+$('b-siralama').onclick = () => goster('siralama');
+$('ileri').onclick = () => goster('son');
+$('b-ana').onclick = () => goster('ana');
+$('basla').onclick = () => goster('kisiler');
+goster('ana');
+</script></body></html>

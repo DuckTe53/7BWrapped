@@ -23,17 +23,16 @@ h3{text-shadow:0 2px 4px #0008}
 <section id="kisiler" hidden><main></main></section>
 <section id="siralama" hidden><main></main></section>
 <section id="istat" hidden><main><h2 id="isim"></h2><img id="gorsel" alt="İstatistik görseli henüz yüklenmedi"><button id="ileri">Devam et</button></main></section>
-<section id="son" hidden><main><div class="rol"><p id="kim"></p><h2 id="rol"></h2></div><button id="don">Listeye dön</button></main></section>
+<section id="son" hidden><main><div class="rol"><p id="kim"></p><h2 id="rol"></h2></div><ol id="ozel"></ol><button id="don">Listeye dön</button></main></section>
 <script>
-// SADECE BU DOSYAYI DÜZENLE.
-
-// gorsel = yüklediğin dosyanın tam adı. rol = grubun neyi olduğu
+// SADECE BU KISMI DÜZENLE.
+// oyun, kisi, seri, hayvan, kisilik yazarsan Wrapped sonunda gözükür.
 const KISILER = [
-  { ad: "Akif", gorsel: "akif.png", rol: "Yt Shorts Ustası" },
+  { ad: "Akif", gorsel: "akif.png", rol: "Yt Shorts Ustası", oyun: "Minecraft", kisi: "Yavuz", seri: "Attack On Titan", hayvan: "Panda", kisilik: "Maceracı" },
   { ad: "Mete", gorsel: "mete.png", rol: "GD'cisi" },
   { ad: "Harun", gorsel: "harun.png", rol: "Edit'cisi" },
-  { ad: "Ali Rıza", gorsel: "ali-riza.png", rol: "Creator'ü" },
-  { ad: "Yavuz", gorsel: "yavuz.png", rol: "BOXPVP'cisi" },
+  { ad: "Ali Rıza", gorsel: "ali-riza.png", rol: "Creator'ü", oyun: "Minecraft", kisi: "Akif", seri: "Pokemon", hayvan: "Ördek", kisilik: "Yaratıcı" },
+  { ad: "Yavuz", gorsel: "yavuz.png", rol: "BOXPVP'cisi", oyun: "Minecraft", kisi: "Akif", seri: "One Piece", hayvan: "Panda", kisilik: "Animesever" },
   { ad: "Yusuf Emre", gorsel: "yusuf-emre.png", rol: "Rivals'cısı" },
   { ad: "Asım", gorsel: "asim.png", rol: "Arapça Ustası" },
   { ad: "Muhammed Yusuf", gorsel: "muhammed-yusuf.png", rol: "Japonyalısı" },
@@ -41,9 +40,10 @@ const KISILER = [
   { ad: "Hamid", gorsel: "hamid.png", rol: "Cılk Çıkartma Ustası" },
   { ad: "Utku", gorsel: "utku.png", rol: "Usopp'u" },
   { ad: "Cihan", gorsel: "cihan.png", rol: "Reels Bağımlısı" },
+  { ad: "Ahmet", gorsel: "ahmet.png", rol: "Buraya rolü yaz", oyun: "Minecraft", kisi: "Yavuz", seri: "Attack On Titan", hayvan: "Panda", kisilik: "Maceracı" },
 ];
 
-// İsimleri birinciden sonuncuya diz. "" içine puan yazabilirsin.
+// "" içine puan yazabilirsin, otomatik büyükten küçüğe dizilir.
 const SIRALAMALAR = [
   { baslik: "SMP oynama süresi", liste: [
     ["Akif", "9"],
@@ -73,11 +73,11 @@ const SIRALAMALAR = [
     ["Utku", "250"],
     ["Cihan", "450"],
   ] },
-    { baslik: "Kibarlık Oranı", liste: [
+  { baslik: "Kibarlık Oranı", liste: [
     ["Akif", "-100"],
     ["Mete", "3000"],
     ["Harun", "2500"],
-    ["Ali Rıza", "2500],
+    ["Ali Rıza", "2500"],
     ["Yavuz", "1000"],
     ["Yusuf Emre", "1000"],
     ["Asım", "500"],
@@ -103,6 +103,9 @@ KISILER.forEach(k => yeni('button', k.ad, $('kisiler').firstChild).onclick = () 
   $('gorsel').src = k.gorsel;
   $('kim').textContent = k.ad + ' bu grubun…';
   $('rol').textContent = k.rol;
+  $('ozel').replaceChildren();
+  [['En sevdiği oyun', k.oyun], ['En çok vakit geçirdiği kişi', k.kisi], ['En çok izlediği seri', k.seri], ['En sevdiği hayvan', k.hayvan], ['Kişilik', k.kisilik]]
+    .filter(r => r[1]).forEach(([e, v]) => { const li = yeni('li', '', $('ozel')); yeni('span', e, li); yeni('strong', v, li); });
   goster('istat');
 });
 SIRALAMALAR.forEach(s => {

@@ -31,19 +31,22 @@ const KISILER = [
   { ad: "Akif", gorsel: "akif.png", rol: "Yt Shorts Ustası", oyun: "Minecraft", kisi: "Yavuz", seri: "Attack On Titan", hayvan: "Panda", kisilik: "Maceracı" },
   { ad: "Mete", gorsel: "mete.png", rol: "GD'cisi" },
   { ad: "Harun", gorsel: "harun.png", rol: "Edit'cisi" },
-  { ad: "Ali Rıza", gorsel: "ali-riza.png", rol: "Creator'ü", oyun: "Minecraft", kisi: "Akif", seri: "Pokemon", hayvan: "Ördek", kisilik: "Yaratıcı" },
+  { ad: "Ali Rıza", gorsel: "aliriza.png", rol: "Creator'ü", oyun: "Minecraft", kisi: "Akif", seri: "Pokemon", hayvan: "Ördek", kisilik: "Yaratıcı" },
   { ad: "Yavuz", gorsel: "yavuz.png", rol: "BOXPVP'cisi", oyun: "Minecraft", kisi: "Akif", seri: "One Piece", hayvan: "Panda", kisilik: "Animesever" },
-  { ad: "Yusuf Emre", gorsel: "yusuf-emre.png", rol: "Rivals'cısı" },
+  { ad: "Yusuf Emre", gorsel: "yusufemre.png", rol: "Rivals'cısı" },
   { ad: "Asım", gorsel: "asim.png", rol: "Arapça Ustası" },
-  { ad: "Muhammed Yusuf", gorsel: "muhammed-yusuf.png", rol: "Japonyalısı" },
-  { ad: "Ali Behiç", gorsel: "ali-behic.png", rol: "Shinobu'cusu" },
+  { ad: "Muhammed Yusuf", gorsel: "muhammedyusuf.png", rol: "Japonyalısı" },
+  { ad: "Ali Behiç", gorsel: "alibehic.png", rol: "Shinobu'cusu" },
   { ad: "Hamid", gorsel: "hamid.png", rol: "Cılk Çıkartma Ustası" },
   { ad: "Utku", gorsel: "utku.png", rol: "Usopp'u" },
   { ad: "Cihan", gorsel: "cihan.png", rol: "Reels Bağımlısı" },
-  { ad: "Ahmet", gorsel: "ahmet.png", rol: "Buraya rolü yaz", oyun: "Minecraft", kisi: "Yavuz", seri: "Attack On Titan", hayvan: "Panda", kisilik: "Maceracı" },
+  { ad: "Mert", gorsel: "mert.png", rol: "PK XD'cisi" },
+  { ad: "Mustafa", gorsel: "mustafa.png", rol: "Larpçısı" },
+  { ad: "Emre", gorsel: "emre.png", rol: "Keko Pataklayıcısı" },
+  { ad: "Ahmet Ali", gorsel: "ahmet.png", rol: "Simit Smp'cisi" },
 ];
 
-// "" içine puan yazabilirsin, otomatik büyükten küçüğe dizilir.
+// "" içine puan yazabilirsin, otomatik büyükten küçüğe dizilir. Puanı boş olanlar en alta gider.
 const SIRALAMALAR = [
   { baslik: "SMP oynama süresi", liste: [
     ["Akif", "9"],
@@ -58,6 +61,10 @@ const SIRALAMALAR = [
     ["Hamid", "5"],
     ["Utku", "5"],
     ["Cihan", "36"],
+    ["Mert", "9"],
+    ["Mustafa", "0"],
+    ["Emre", "0"],
+    ["Ahmet Ali", "2"],
   ] },
   { baslik: "Rivals Aim Puan", liste: [
     ["Akif", "250"],
@@ -72,6 +79,10 @@ const SIRALAMALAR = [
     ["Hamid", "300"],
     ["Utku", "250"],
     ["Cihan", "450"],
+    ["Mert", "0"],
+    ["Mustafa", "0"],
+    ["Emre", "0"],
+    ["Ahmet Ali", "0"],
   ] },
   { baslik: "Kibarlık Oranı", liste: [
     ["Akif", "-100"],
@@ -86,6 +97,10 @@ const SIRALAMALAR = [
     ["Hamid", "200"],
     ["Utku", "2500"],
     ["Cihan", "2000"],
+    ["Mert", "2500"],
+    ["Mustafa", "1500"],
+    ["Emre", "2500"],
+    ["Ahmet Ali", "2500"],
   ] },
 ];
 </script>
@@ -111,10 +126,10 @@ KISILER.forEach(k => yeni('button', k.ad, $('kisiler').firstChild).onclick = () 
 SIRALAMALAR.forEach(s => {
   yeni('h3', s.baslik, $('siralama').firstChild);
   const ol = yeni('ol', '', $('siralama').firstChild);
-  [...s.liste].sort((x, y) => (+y[1] || 0) - (+x[1] || 0)).forEach(([ad, puan], i) => {
+  [...s.liste].sort((x, y) => (y[1] === '' ? -1e9 : +y[1]) - (x[1] === '' ? -1e9 : +x[1])).forEach(([ad, puan], i) => {
     const li = yeni('li', '', ol);
     yeni('span', (i + 1) + '. ' + ad, li);
-    yeni('strong', puan, li);
+    yeni('strong', puan || '—', li);
   });
 });
 $('b-kisiler').onclick = $('don').onclick = () => goster('kisiler');
